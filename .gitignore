@@ -27,7 +27,7 @@ Desktop.ini
 
 # Generated packaging artifacts and downloaded runtime
 /packaging/dist/
-#/packaging/work/
+/packaging/work/
 /packaging/webview2/
 #/packaging/flightfolio.ico
 
