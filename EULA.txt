@@ -1,0 +1,21 @@
+Flightfolio End User License Agreement
+
+This agreement governs your use of Flightfolio. By installing or using Flightfolio, you agree to these terms. If you do not agree, do not install or use it. Your rights are also subject to LICENSE.txt; if these terms conflict, the more specific applicable license terms govern, without limiting mandatory legal rights.
+
+Permitted use and distribution
+
+The copyright holder permits free personal, non-commercial use and use for the non-commercial activities of a nonprofit organization. Commercial use, including use in or for a for-profit business, requires the copyright holder's prior written permission. Nonprofit status alone does not authorize commercial use. All distribution or other making available of Flightfolio requires the copyright holder's prior written approval, whether or not a fee is charged and whether modified or unmodified. See LICENSE.txt for the full license and restrictions.
+
+Data and practical limits
+
+Flightfolio stores its database and session token locally in the Windows user's data directory, normally %LOCALAPPDATA%\Flightfolio. Account and card data are separated by the application but are not encrypted at rest; anyone with access to that directory can read the database and session token. Passwords are salted and hashed. Consider using a separate Windows account and disk encryption where privacy matters. You are responsible for securing your device and maintaining backups. Uninstalling the installer preserves the data directory; remove it separately if you want to delete that local data.
+
+Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos or a verified provider or country directory. Information may be inaccurate or outdated; verify important details independently. Flightfolio is not a substitute for provider services or records.
+
+Disclaimer and liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, FLIGHTFOLIO IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IT MAY BE INSECURE, UNAVAILABLE, OR CONTAIN ERRORS, AND DATA MAY BE LOST.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES ARISING FROM OR RELATED TO FLIGHTFOLIO OR ITS USE, INCLUDING LOSS OF DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+Third-party components remain subject to their own licenses; this agreement does not replace or diminish their terms or your rights under them. Nothing in this agreement excludes or limits rights or remedies that cannot legally be excluded or limited. The license may be terminated for breach as described in LICENSE.txt.

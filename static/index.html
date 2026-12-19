@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Flightfolio — your loyalty, in one place</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="expiry.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Flightfolio home"><span class="brand-mark">✦</span><span>flightfolio<span class="brand-dot">.</span></span></a>
+      <div id="header-user" class="header-user" hidden><span class="header-label">YOUR LOYALTY WALLET</span><span class="avatar" id="avatar"></span><button class="text-button" id="logout" type="button">Log out <span aria-hidden="true">↗</span></button></div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout" hidden>
+        <div class="auth-story">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> THE SMARTER WAY TO STAY LOYAL</div>
+          <h1>All your loyalty.<br><em>One lovely place.</em></h1>
+          <p>Keep track of the programs that take you places. Your points, perks, and possibilities, all together.</p>
+          <div class="story-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card art-card-back"><span>STAY MORE</span><strong>✳</strong><small>MEMBER BENEFITS</small></div><div class="art-card art-card-front"><div><span>YOUR NEXT ADVENTURE</span><b>✦</b></div><strong>Good things<br>add up.</strong><small>✈ &nbsp; FLIGHTFOLIO</small></div><span class="art-spark">✳</span></div>
+          <div class="story-foot"><span>MADE FOR THE WAY YOU MOVE</span><span>✦ &nbsp; ✦ &nbsp; ✦</span></div>
+        </div>
+        <div class="auth-side"><div class="auth-panel">
+          <div class="panel-kicker">WELCOME ABOARD <span>✦</span></div>
+          <h2 id="auth-title">Good to see you.</h2>
+          <p id="auth-subtitle" class="muted">Log in to pick up where you left off.</p>
+          <div class="auth-tabs" role="tablist" aria-label="Account access"><button id="login-tab" class="active" type="button" role="tab" aria-selected="true">Log in</button><button id="register-tab" type="button" role="tab" aria-selected="false">Create account</button></div>
+          <form id="auth-form"><label for="username">Username</label><input id="username" name="username" autocomplete="username" placeholder="Enter your username" required><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><div id="registration-fields" hidden><label for="reg-name">Full name</label><input id="reg-name" autocomplete="name" placeholder="Your full name"><label for="reg-email">Email</label><input id="reg-email" type="email" autocomplete="email" placeholder="Your email address"><label for="reg-phone">Phone</label><input id="reg-phone" type="tel" autocomplete="tel" placeholder="Your phone number"><label for="reg-address">Address</label><input id="reg-address" autocomplete="street-address" placeholder="Your address"><label for="reg-country">Country</label><input id="reg-country" autocomplete="country-name" placeholder="Your country"><label for="reg-postal_code">Postal code</label><input id="reg-postal_code" autocomplete="postal-code" placeholder="Your postal code"><label for="reg-age">Age</label><input id="reg-age" type="number" min="1" max="120" placeholder="Your age"></div><p id="auth-error" class="form-error" role="alert" hidden></p><button id="auth-submit" class="button primary full" type="submit">Log in <span>↗</span></button></form>
+          <p class="auth-note"><span>✳</span> A little more organized. A lot more rewarding.</p>
+        </div></div>
+      </section>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="dashboard-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL LOYALTY WALLET</div><h1>Your world of <em>rewards.</em></h1><p>All your loyalty programs, beautifully in one place.</p></div><button id="add-card" class="button primary" type="button"><span class="plus">＋</span> Add a card</button></div>
+        <div class="overview"><div class="overview-intro"><span class="overview-icon">✳</span><div><span class="tiny-label">THE BIG PICTURE</span><strong>Every point has<br>its place.</strong></div></div><div class="stat"><span>YOUR PROGRAMS</span><strong id="program-count">0</strong><small>loyalty cards</small></div><div class="stat"><span>ACROSS CATEGORIES</span><strong id="category-count">0</strong><small>ways to be rewarded</small></div><div class="overview-decoration" aria-hidden="true">✦</div></div>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE COLLECTION</div><h2>Your cards <span id="card-count" class="count">0</span></h2><p>A little overview of everything you’ve earned.</p></div><span class="section-side">COLLECT MOMENTS, AND POINTS. ✦</span></div>
+        <p id="dashboard-error" class="form-error" role="alert" hidden></p>
+        <div id="card-groups"></div>
+        <div id="empty-state" class="empty-state" hidden><div class="empty-icon">✳</div><h3>Let’s get your collection started.</h3><p>Add your first loyalty card and keep your rewards close.</p><button id="empty-add" class="button secondary" type="button">＋ &nbsp; Add your first card</button></div>
+        <footer class="footer"><span>FLIGHTFOLIO <span>✦</span> YOUR REWARDS, ORGANIZED.</span><span>MADE FOR EVERY JOURNEY ↗</span></footer>
+      </section>
+      <div id="loading" class="loading" role="status">Getting everything ready <span>✦</span></div>
+    </main>
+  </div>
+
+  <dialog id="card-dialog" class="card-dialog"><form id="card-form"><div class="dialog-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR COLLECTION</div><h2 id="dialog-title">Add a loyalty card</h2><p>Give your rewards a place to land.</p></div><button id="close-dialog" class="icon-button" type="button" aria-label="Close">×</button></div><div class="form-grid"><div><label for="category">Category</label><input id="category" name="category" list="categories" placeholder="e.g. Airlines" required><datalist id="categories"><option value="Airlines"><option value="Hotels"><option value="Car rental"><option value="Shopping"><option value="Other"></datalist></div><div><label for="country">Country</label><input id="country" name="country" placeholder="e.g. United States" required></div><div class="wide"><label for="provider">Provider / program</label><input id="provider" name="provider" placeholder="e.g. Skywards" required></div><div class="wide"><label for="number">Membership number</label><input id="number" name="number" placeholder="Enter your membership number" required></div><div><label for="expiry">Expiry date <span class="optional">(optional)</span></label><input id="expiry" name="expiry" type="date"></div><div><label for="points">Points <span class="optional">(optional)</span></label><input id="points" name="points" type="number" min="0" step="1" placeholder="0"></div><div class="wide"><label for="expiring_points">Expiring points <span class="optional">(optional)</span></label><input id="expiring_points" name="expiring_points" type="number" min="0" step="1" placeholder="0"></div></div><p id="card-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="delete-card" class="delete-button" type="button" hidden>Delete card</button><div class="action-right"><button id="cancel-dialog" class="button secondary" type="button">Cancel</button><button class="button primary" type="submit">Save card <span>↗</span></button></div></div></form></dialog>
+</body>
+</html>

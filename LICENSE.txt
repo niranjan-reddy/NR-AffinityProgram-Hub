@@ -1,0 +1,15 @@
+Flightfolio Proprietary Software License
+
+Flightfolio is proprietary software. The copyright holder reserves all rights not expressly granted below. No ownership of Flightfolio is transferred to you.
+
+Subject to these terms, the copyright holder grants you a free, non-exclusive, non-transferable, revocable license to install and use Flightfolio for personal, non-commercial purposes or for the non-commercial activities of a nonprofit organization. Use for commercial purposes, including use in or for a for-profit business, requires the copyright holder's prior written permission. Nonprofit status alone does not authorize commercial use.
+
+You may not distribute, publish, sublicense, sell, rent, lend, or otherwise make Flightfolio or copies of it available to others without the copyright holder's prior written approval. This requirement applies whether or not a fee is charged and whether the software is modified or unmodified. No permission to modify Flightfolio or create derivative works is granted except as required by applicable law or separately authorized in writing by the copyright holder.
+
+The copyright holder may terminate this license if you breach its terms. Upon termination, stop using Flightfolio and delete your copies, subject to any rights that applicable law does not allow these terms to restrict.
+
+Third-party components included with or used by Flightfolio remain subject to their own license terms. Nothing in this license replaces, limits, or overrides rights or obligations under those licenses. Nothing in this license limits rights that cannot be waived or restricted under applicable law.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, FLIGHTFOLIO IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. THE COPYRIGHT HOLDER DOES NOT WARRANT THAT IT WILL BE SECURE, ERROR-FREE, OR UNINTERRUPTED, OR THAT DATA WILL NOT BE LOST.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES ARISING FROM OR RELATED TO FLIGHTFOLIO OR ITS USE, INCLUDING LOSS OF DATA, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THESE DISCLAIMERS AND LIMITATIONS DO NOT AFFECT RIGHTS OR REMEDIES THAT CANNOT LEGALLY BE EXCLUDED.

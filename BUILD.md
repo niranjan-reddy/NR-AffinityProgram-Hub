@@ -1,0 +1,18 @@
+### Windows build
+
+Build on Windows for the intended Windows architecture. Install a compatible Python and Inno Setup 6 (including ISCC), create and activate a virtual environment. Download Microsoft's WebView2 Fixed Version Runtime for the target architecture, extract the CAB, and copy the contents of its versioned directory into `packaging\webview2`, so `packaging\webview2\msedgewebview2.exe` exists. Include the complete runtime directory, not just the executable; check Microsoft's distribution license and update the runtime for security releases. Then install the application's dependencies and PyInstaller:
+
+```powershell
+python -m pip install -r requirements.txt pyinstaller
+.\packaging\build.ps1 -ISCC 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+```
+
+Pin Python, PyInstaller, application dependencies, and the WebView2 runtime in the build environment for reproducible releases. `-Python` can select the virtual environment's Python executable. The release version comes from `VERSION.txt`; update it for every technical change: increment the patch for fixes, the minor for backward-compatible features, and the major for breaking changes, resetting less significant components as appropriate. The script generates an airplane icon, builds `packaging\dist\Flightfolio`, and writes the installer to `packaging\output`. The installer includes Python and the fixed WebView2 runtime and does not download components. The runtime hook sets `WEBVIEW2_BROWSER_EXECUTABLE_FOLDER` to use the bundled runtime; verify this with the chosen `pywebview` version on a clean offline machine. WebView2 fixed-version distribution increases installer size and requires a compatible Windows version and architecture.
+
+The spec includes the `static` directory. Add any new non-code resources to `datas` and dynamic imports to `hiddenimports`; add hooks or binary dependencies as needed. PyInstaller does not automatically discover every plugin, external executable, data file, or runtime dependency. Test the frozen application on a clean Windows machine without Python or network access, including every feature and any external services it uses. An offline installer does not make network-dependent app features work offline. The windowed build suppresses the console, so temporarily enable `console` in the spec when diagnosing startup failures. The generated icon and build output are disposable build artifacts.
+
+### Installation and data
+
+The installer installs for the current user without elevation under `%LOCALAPPDATA%\Programs\Flightfolio` by default, with optional Start menu and desktop shortcuts. It detects prior installations registered by this installer for the current user. For a different version, interactive setup offers to run the old uninstaller or install over it; same-version setup reinstalls files as a repair. Silent installation installs over an existing version without prompting. Installing over a version does not remove obsolete files; choose removal first for a clean program directory. Detection does not cover other Windows users, unrelated installers, or manually copied installations. Uninstall through Windows Installed apps or the generated uninstaller.
+
+The app stores its database and session under `%LOCALAPPDATA%\Flightfolio`; the installer does not create, migrate, or delete this data. Files placed inside the install directory are not guaranteed to survive removal or replacement. In-use files may require a restart. The installer and executable are unsigned; Windows may display reputation or publisher warnings. Code signing and release testing are separate steps.

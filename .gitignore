@@ -1,0 +1,34 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local editor and operating system files
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local configuration and data
+.env
+.env.*
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Generated packaging artifacts and downloaded runtime
+/packaging/dist/
+#/packaging/work/
+/packaging/webview2/
+#/packaging/flightfolio.ico
+
+# Installer releases in /packaging/output/ are intentionally not ignored.
