@@ -11,6 +11,8 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from countries import COUNTRIES, PREFERRED_COUNTRIES
+
 APP_NAME = "Flightfolio"
 DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".local" / "share")) / APP_NAME
 ITERATIONS = 600_000
@@ -21,6 +23,10 @@ PROVIDERS = (
     ("Airlines", "India", "Air India - Maharaja Club"),
     ("Airlines", "United Arab Emirates", "Emirates - Skywards"),
     ("Supermarkets", "United Kingdom", "Tesco - Clubcard"),
+)
+CATEGORIES = (
+    "Airlines", "Clothing", "Cruises", "Entertainment", "Fuel", "Holidays",
+    "Hotels", "Restaurants", "Shopping", "Supermarkets", "Travel", "Other",
 )
 
 
@@ -78,7 +84,8 @@ class AppAPI:
         return {"ok": False, "error": message}
 
     def provider_catalog(self):
-        return {"ok": True, "providers": [
+        return {"ok": True, "categories": list(CATEGORIES), "countries": list(COUNTRIES),
+                "preferred_countries": list(PREFERRED_COUNTRIES), "providers": [
             {"category": category, "country": country, "provider": provider}
             for category, country, provider in PROVIDERS
         ]}

@@ -6,7 +6,9 @@ let cards = [];
 let editingId = null;
 let cardDialogVersion = 0;
 let catalog = [];
-let originalCard = null;
+let categories = [];
+let countries = [];
+let preferredCountries = [];
 const registrationFields = ['name', 'email', 'phone', 'address', 'country', 'postal_code', 'age'];
 
 function showError(id, message) {
@@ -138,50 +140,79 @@ async function signedIn(user) {
   await loadCards();
 }
 
-function setChoices(id, values, selected, placeholder) {
-  const field = $(id);
-  const choices = Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b));
+function uniqueChoices(values) {
+  return Array.from(new Set(values.filter((value) => typeof value === 'string' && value.trim())));
+}
+
+function setChoices(id, values, selected, placeholder, preferred = []) {
+  let field = $(id);
+  const choices = uniqueChoices(values);
+  const tag = choices.length ? 'SELECT' : 'INPUT';
+  if (field.tagName !== tag) {
+    const replacement = document.createElement(tag.toLowerCase());
+    replacement.id = field.id;
+    replacement.name = field.name;
+    replacement.required = field.required;
+    replacement.disabled = field.disabled;
+    field.replaceWith(replacement);
+    field = replacement;
+  }
+  if (tag === 'INPUT') {
+    field.placeholder = placeholder;
+    field.value = selected || '';
+    return;
+  }
   if (selected && !choices.includes(selected)) choices.push(selected);
-  const prompt = element('option', '', choices.length ? placeholder : 'No choices available');
+  const prompt = element('option', '', placeholder);
   prompt.value = '';
   field.replaceChildren(prompt);
-  choices.forEach((value) => {
+  const first = uniqueChoices(preferred).filter((value) => choices.includes(value));
+  const remaining = choices.filter((value) => !first.includes(value)).sort((a, b) => a.localeCompare(b));
+  function addOption(parent, value) {
     const option = element('option', '', value);
     option.value = value;
-    field.append(option);
-  });
+    parent.append(option);
+  }
+  if (first.length) {
+    const group = element('optgroup');
+    group.label = 'Preferred countries';
+    first.forEach((value) => addOption(group, value));
+    field.append(group);
+  }
+  remaining.forEach((value) => addOption(field, value));
   field.value = selected || '';
 }
 
 function updateCardChoices(category, country, provider) {
-  const original = originalCard || {};
-  const categories = catalog.map((entry) => entry.category);
-  if (original.category) categories.push(original.category);
   setChoices('category', categories, category, 'Select a category');
-  const countries = catalog.filter((entry) => entry.category === category).map((entry) => entry.country);
-  if (category && category === original.category && original.country) countries.push(original.country);
-  setChoices('country', countries, country, category ? 'Select a country' : 'Select a category first');
+  setChoices('country', countries, country, 'Select a country', preferredCountries);
   const providers = catalog.filter((entry) => entry.category === category && entry.country === country).map((entry) => entry.provider);
-  if (category && country && category === original.category && country === original.country && original.provider) providers.push(original.provider);
-  setChoices('provider', providers, provider, country ? 'Select a provider' : 'Select a country first');
+  $('provider-choices').replaceChildren();
+  uniqueChoices(providers).sort((a, b) => a.localeCompare(b)).forEach((value) => {
+    const option = element('option');
+    option.value = value;
+    $('provider-choices').append(option);
+  });
+  $('provider').value = provider || '';
 }
 
-['category', 'country', 'provider'].forEach((id) => {
-  const input = $(id);
-  const select = document.createElement('select');
-  select.id = input.id;
-  select.name = input.name;
-  select.required = input.required;
-  input.replaceWith(select);
+const providerChoices = element('datalist');
+providerChoices.id = 'provider-choices';
+$('provider').setAttribute('list', providerChoices.id);
+$('provider').after(providerChoices);
+$('card-form').addEventListener('change', (event) => {
+  if (event.target.id === 'category' || event.target.id === 'country') {
+    updateCardChoices($('category').value, $('country').value, $('provider').value);
+  }
 });
-$('category').addEventListener('change', () => updateCardChoices($('category').value, '', ''));
-$('country').addEventListener('change', () => updateCardChoices($('category').value, $('country').value, ''));
 
 async function openCard(card) {
   const version = ++cardDialogVersion;
   editingId = card ? card.id : null;
-  originalCard = card;
   catalog = [];
+  categories = [];
+  countries = [];
+  preferredCountries = [];
   $('card-form').reset();
   showError('card-error', '');
   $('dialog-title').textContent = card ? 'Edit loyalty card' : 'Add a loyalty card';
@@ -199,8 +230,11 @@ async function openCard(card) {
     if (!Array.isArray(result.providers)) throw new Error('Unable to read provider choices.');
     if (version !== cardDialogVersion || !$('card-dialog').open) return;
     catalog = result.providers.filter((entry) => entry && ['category', 'country', 'provider'].every((key) => typeof entry[key] === 'string' && entry[key].trim()));
+    categories = Array.isArray(result.categories) ? result.categories : catalog.map((entry) => entry.category);
+    countries = Array.isArray(result.countries) ? result.countries : catalog.map((entry) => entry.country);
+    preferredCountries = Array.isArray(result.preferred_countries) ? result.preferred_countries : [];
     updateCardChoices(category, country, provider);
-    showError('card-error', catalog.length ? '' : 'No provider choices are available.');
+    showError('card-error', '');
   } catch (error) {
     if (version !== cardDialogVersion || !$('card-dialog').open) return;
     showError('card-error', 'Unable to load provider choices. ' + error.message);

@@ -21,6 +21,12 @@ class AppTests(unittest.TestCase):
     def test_provider_catalog_is_structured_and_independent(self):
         result = self.api.provider_catalog()
         self.assertTrue(result["ok"])
+        self.assertTrue({"Supermarkets", "Airlines", "Cruises", "Hotels", "Holidays", "Restaurants"}.issubset(result["categories"]))
+        self.assertEqual(len(result["countries"]), 195)
+        self.assertEqual(len(set(result["countries"])), 195)
+        self.assertEqual(result["countries"], sorted(result["countries"], key=str.casefold))
+        self.assertEqual(result["preferred_countries"], ["Germany", "India", "United Arab Emirates", "Malaysia", "Japan", "China", "United States", "United Kingdom", "France", "Russia", "Israel", "Brazil"])
+        self.assertTrue(set(result["preferred_countries"]).issubset(result["countries"]))
         providers = result["providers"]
         self.assertIn({"category": "Airlines", "country": "India", "provider": "Air India - Maharaja Club"}, providers)
         self.assertIn({"category": "Supermarkets", "country": "United Kingdom", "provider": "Tesco - Clubcard"}, providers)

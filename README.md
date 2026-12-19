@@ -1,6 +1,6 @@
 # Flightfolio
 
-Flightfolio is a local Windows desktop loyalty-card organizer. The current release version is `3.3.1`; `VERSION.txt` is the release version source.
+Flightfolio is a local Windows desktop loyalty-card organizer. The current release version is `3.4.0`; `VERSION.txt` is the release version source.
 
 ## For end users
 
@@ -13,12 +13,12 @@ Launch Flightfolio from a selected shortcut or the installation directory. It op
 ### Your account and cards
 
 1. Select **Create account** and provide a username, password, name, email, phone, address, country, postal code and age. Passwords must be at least eight characters long.
-2. Select **Add a card**, choose a category, country and provider, and enter the membership number and any expiry date and points. Save it to see it grouped by category on the dashboard.
+2. Select **Add a card**, choose a category and country, select a suggested provider or type its name, and enter the membership number and any expiry date and points. Save it to see it grouped by category on the dashboard.
 3. Use **Edit** on a card to update or delete it. Use **Log out** to switch accounts.
 
 A session lasts nine days and is renewed when a valid session is restored on opening the app. Expiry dates are red when less than a year away (including past dates), blue when at least a year away, and green when no date is set.
 
-The provider directory is a small, curated starting list, not a complete list of providers or countries of operation. Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos. Verify important information with your provider.
+The country list covers UN member and observer states, with preferred countries shown first. The provider directory is a small, curated starting list, not a complete list of providers or countries of operation. Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos. Verify important information with your provider.
 
 ### Privacy, backups and uninstalling
 
@@ -43,6 +43,7 @@ The application loads its local HTML in a pywebview window; opening `static\inde
 ### Project layout and architecture
 
 - `app.py` creates the desktop window and exposes `AppAPI` to JavaScript. It handles authentication, sessions, card CRUD, and window settings in SQLite.
+- `countries.py` contains the offline country list and preferred-country ordering.
 - `static\` contains the offline HTML, CSS and JavaScript frontend. The frontend calls the Python API through `window.pywebview.api`.
 - `tests\test_app.py` exercises backend account isolation, card operations, validation, and session behavior.
 - `packaging\` contains the PyInstaller spec, runtime hook, installer configuration, icon generator and build script. `BUILD.md` describes the build and its prerequisites.
