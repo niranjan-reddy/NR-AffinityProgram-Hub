@@ -1,3 +1,6 @@
 .expiry-near { color: #b42318 !important; }
 .expiry-long { color: #175cd3 !important; }
 .expiry-no-expiry { color: #067647 !important; }
+
+#card-form select { font: inherit; width: 100%; padding: 12px 14px; border: 1px solid #dfe5df; border-radius: 8px; background: #fff; color: #202b27; }
+#card-form select:disabled { opacity: .6; }

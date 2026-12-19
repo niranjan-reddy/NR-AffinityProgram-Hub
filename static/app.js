@@ -4,6 +4,9 @@ const $ = (id) => document.getElementById(id);
 let mode = 'login';
 let cards = [];
 let editingId = null;
+let cardDialogVersion = 0;
+let catalog = [];
+let originalCard = null;
 const registrationFields = ['name', 'email', 'phone', 'address', 'country', 'postal_code', 'age'];
 
 function showError(id, message) {
@@ -135,14 +138,75 @@ async function signedIn(user) {
   await loadCards();
 }
 
-function openCard(card) {
+function setChoices(id, values, selected, placeholder) {
+  const field = $(id);
+  const choices = Array.from(new Set(values.filter(Boolean))).sort((a, b) => a.localeCompare(b));
+  if (selected && !choices.includes(selected)) choices.push(selected);
+  const prompt = element('option', '', choices.length ? placeholder : 'No choices available');
+  prompt.value = '';
+  field.replaceChildren(prompt);
+  choices.forEach((value) => {
+    const option = element('option', '', value);
+    option.value = value;
+    field.append(option);
+  });
+  field.value = selected || '';
+}
+
+function updateCardChoices(category, country, provider) {
+  const original = originalCard || {};
+  const categories = catalog.map((entry) => entry.category);
+  if (original.category) categories.push(original.category);
+  setChoices('category', categories, category, 'Select a category');
+  const countries = catalog.filter((entry) => entry.category === category).map((entry) => entry.country);
+  if (category && category === original.category && original.country) countries.push(original.country);
+  setChoices('country', countries, country, category ? 'Select a country' : 'Select a category first');
+  const providers = catalog.filter((entry) => entry.category === category && entry.country === country).map((entry) => entry.provider);
+  if (category && country && category === original.category && country === original.country && original.provider) providers.push(original.provider);
+  setChoices('provider', providers, provider, country ? 'Select a provider' : 'Select a country first');
+}
+
+['category', 'country', 'provider'].forEach((id) => {
+  const input = $(id);
+  const select = document.createElement('select');
+  select.id = input.id;
+  select.name = input.name;
+  select.required = input.required;
+  input.replaceWith(select);
+});
+$('category').addEventListener('change', () => updateCardChoices($('category').value, '', ''));
+$('country').addEventListener('change', () => updateCardChoices($('category').value, $('country').value, ''));
+
+async function openCard(card) {
+  const version = ++cardDialogVersion;
   editingId = card ? card.id : null;
+  originalCard = card;
+  catalog = [];
   $('card-form').reset();
   showError('card-error', '');
   $('dialog-title').textContent = card ? 'Edit loyalty card' : 'Add a loyalty card';
   $('delete-card').hidden = !card;
-  if (card) ['category', 'country', 'provider', 'number', 'expiry', 'points', 'expiring_points'].forEach((key) => { $(key).value = card[key] == null ? '' : card[key]; });
+  if (card) ['number', 'expiry', 'points', 'expiring_points'].forEach((key) => { $(key).value = card[key] == null ? '' : card[key]; });
+  const category = (card && card.category) || '';
+  const country = (card && card.country) || '';
+  const provider = (card && card.provider) || '';
+  updateCardChoices(category, country, provider);
+  ['category', 'country', 'provider'].forEach((id) => { $(id).disabled = true; });
+  showError('card-error', 'Loading provider choices…');
   $('card-dialog').showModal();
+  try {
+    const result = await callApi('provider_catalog');
+    if (!Array.isArray(result.providers)) throw new Error('Unable to read provider choices.');
+    if (version !== cardDialogVersion || !$('card-dialog').open) return;
+    catalog = result.providers.filter((entry) => entry && ['category', 'country', 'provider'].every((key) => typeof entry[key] === 'string' && entry[key].trim()));
+    updateCardChoices(category, country, provider);
+    showError('card-error', catalog.length ? '' : 'No provider choices are available.');
+  } catch (error) {
+    if (version !== cardDialogVersion || !$('card-dialog').open) return;
+    showError('card-error', 'Unable to load provider choices. ' + error.message);
+  } finally {
+    if (version === cardDialogVersion && $('card-dialog').open) ['category', 'country', 'provider'].forEach((id) => { $(id).disabled = false; });
+  }
 }
 
 $('login-tab').addEventListener('click', () => setMode('login'));
@@ -177,6 +241,7 @@ $('close-dialog').addEventListener('click', () => $('card-dialog').close());
 $('cancel-dialog').addEventListener('click', () => $('card-dialog').close());
 $('card-form').addEventListener('submit', async (event) => {
   event.preventDefault();
+  if ($('category').disabled) return;
   const button = event.submitter;
   button.disabled = true;
   showError('card-error', '');

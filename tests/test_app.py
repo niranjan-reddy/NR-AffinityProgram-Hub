@@ -18,6 +18,15 @@ class AppTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.api = AppAPI(Path(self.temp.name))
 
+    def test_provider_catalog_is_structured_and_independent(self):
+        result = self.api.provider_catalog()
+        self.assertTrue(result["ok"])
+        providers = result["providers"]
+        self.assertIn({"category": "Airlines", "country": "India", "provider": "Air India - Maharaja Club"}, providers)
+        self.assertIn({"category": "Supermarkets", "country": "United Kingdom", "provider": "Tesco - Clubcard"}, providers)
+        providers.clear()
+        self.assertTrue(self.api.provider_catalog()["providers"])
+
     def test_account_isolation_and_card_crud(self):
         api = self.api
         self.assertFalse(api.list_cards()["ok"])

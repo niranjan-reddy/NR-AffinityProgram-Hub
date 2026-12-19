@@ -15,6 +15,14 @@ APP_NAME = "Flightfolio"
 DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home() / ".local" / "share")) / APP_NAME
 ITERATIONS = 600_000
 
+# A deliberately small directory, not an exhaustive map of operating countries.
+# Sources: Air India Maharaja Club FAQ; Emirates Skywards FAQ; Tesco UK Clubcard terms.
+PROVIDERS = (
+    ("Airlines", "India", "Air India - Maharaja Club"),
+    ("Airlines", "United Arab Emirates", "Emirates - Skywards"),
+    ("Supermarkets", "United Kingdom", "Tesco - Clubcard"),
+)
+
 
 def now():
     return datetime.now(timezone.utc)
@@ -68,6 +76,12 @@ class AppAPI:
     @staticmethod
     def error(message):
         return {"ok": False, "error": message}
+
+    def provider_catalog(self):
+        return {"ok": True, "providers": [
+            {"category": category, "country": country, "provider": provider}
+            for category, country, provider in PROVIDERS
+        ]}
 
     def _start_session(self, db, user_id):
         token = secrets.token_urlsafe(32)

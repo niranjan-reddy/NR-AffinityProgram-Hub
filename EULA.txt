@@ -10,7 +10,7 @@ Data and practical limits
 
 Flightfolio stores its database and session token locally in the Windows user's data directory, normally %LOCALAPPDATA%\Flightfolio. Account and card data are separated by the application but are not encrypted at rest; anyone with access to that directory can read the database and session token. Passwords are salted and hashed. Consider using a separate Windows account and disk encryption where privacy matters. You are responsible for securing your device and maintaining backups. Uninstalling the installer preserves the data directory; remove it separately if you want to delete that local data.
 
-Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos or a verified provider or country directory. Information may be inaccurate or outdated; verify important details independently. Flightfolio is not a substitute for provider services or records.
+Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos. Its provider directory is limited and may be inaccurate or outdated; verify important details independently. Flightfolio is not a substitute for provider services or records.
 
 Disclaimer and liability
 

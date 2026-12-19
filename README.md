@@ -1,6 +1,6 @@
 # Flightfolio
 
-Flightfolio is a local Windows desktop loyalty-card organizer. The current release version is `3.2.7`; `VERSION.txt` is the release version source.
+Flightfolio is a local Windows desktop loyalty-card organizer. The current release version is `3.3.1`; `VERSION.txt` is the release version source.
 
 ## For end users
 
@@ -13,12 +13,12 @@ Launch Flightfolio from a selected shortcut or the installation directory. It op
 ### Your account and cards
 
 1. Select **Create account** and provide a username, password, name, email, phone, address, country, postal code and age. Passwords must be at least eight characters long.
-2. Select **Add a card** and enter its category, country, provider, membership number, and any expiry date and points. Save it to see it grouped by category on the dashboard.
+2. Select **Add a card**, choose a category, country and provider, and enter the membership number and any expiry date and points. Save it to see it grouped by category on the dashboard.
 3. Use **Edit** on a card to update or delete it. Use **Log out** to switch accounts.
 
 A session lasts nine days and is renewed when a valid session is restored on opening the app. Expiry dates are red when less than a year away (including past dates), blue when at least a year away, and green when no date is set.
 
-Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos or a verified provider/country directory. Verify important information with your provider.
+The provider directory is a small, curated starting list, not a complete list of providers or countries of operation. Card details and balances are entered manually. Flightfolio does not connect to loyalty providers, authenticate with them, retrieve balances, or provide their logos. Verify important information with your provider.
 
 ### Privacy, backups and uninstalling
 
@@ -61,6 +61,8 @@ Run the backend tests from the project root:
 These tests do not replace desktop UI or installer testing. For a Windows installer, follow `BUILD.md`: it covers PyInstaller, Inno Setup, the complete fixed-version WebView2 runtime, output paths and clean offline-machine verification. The existing installer build has not been verified on a clean offline machine.
 
 For technical changes, update `VERSION.txt`: increment patch for fixes, minor for backward-compatible features, or major for breaking changes, resetting less significant components as appropriate. The packaging script reads this file. Provider integrations would require provider-specific authorization, supported APIs and appropriate agreements.
+
+The initial directory in `app.py` covers selected home markets only. Its sources are the [Air India Maharaja Club FAQ](https://www.airindia.com/in/en/maharaja-club/faqs.html), [Emirates Skywards FAQ](https://www.emirates.com/us/english/help/faq-topics/emirates-skywards), and [Tesco UK Clubcard terms](https://www.tesco.com/groceries/en-GB/zone/clubcard-terms-and-conditions). These entries do not imply that other markets are unsupported by the providers. Provider API access is separate from listing a program; for example, [IAG Loyalty](https://developer.iagloyalty.com/get-started) requires approved partner credentials.
 
 ## License
 
